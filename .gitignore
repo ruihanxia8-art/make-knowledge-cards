@@ -1,0 +1,8 @@
+# WorkBuddy 本地元数据（agent 工作笔记、会话缓存），不随仓库发布
+.workbuddy/
+
+# 系统 / 编辑器垃圾文件
+.DS_Store
+Thumbs.db
+*.tmp
+~$*

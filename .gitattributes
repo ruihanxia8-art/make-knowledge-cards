@@ -1,0 +1,3 @@
+# 统一换行：仓库内一律 LF，检出时也不做平台转换
+# 避免 Windows 上 clone 后变成 CRLF，导致按字节匹配的校验工具失效
+* text=auto eol=lf

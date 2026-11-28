@@ -1,0 +1,59 @@
+# Optional manifest for OpenAI-compatible agent platforms.
+#
+# SKILL.md is the single source of truth for behaviour. This file only
+# declares metadata, the input/output surface, and the hard scope limits,
+# so a host can wire the skill up without re-deriving them from prose.
+
+name: make-knowledge-cards
+version: 0.1.0
+display_name: 知识卡片生成器
+description: >-
+  Convert a pasted article or a local Markdown/TXT file into 5-8 knowledge
+  cards, each holding one point with a title, the core knowledge, a plain
+  explanation, and an example or self-test question.
+
+instructions: ../SKILL.md
+
+model:
+  recommended: gpt-4.1
+  temperature: 0.2
+  note: >-
+    Extraction fidelity matters more than creativity. A low temperature keeps
+    the cards close to the source and suppresses invented examples and numbers.
+
+inputs:
+  - type: text
+    description: An article pasted directly into the conversation.
+  - type: file
+    extensions:
+      - .md
+      - .txt
+    description: A local plain-text or Markdown file, read in full before extraction.
+
+outputs:
+  - type: text
+    format: markdown
+    default: true
+    description: The card deck printed in the conversation.
+  - type: file
+    format: markdown
+    filename: knowledge-cards-<slug>.md
+    when: The user explicitly asks to save or export.
+    description: A single Markdown file next to the source, or in the working directory.
+
+capabilities:
+  web_access: false
+  read_local_files: true
+  write_local_files: true
+  execute_code: false
+
+unsupported:
+  - web scraping
+  - PDF, DOCX, EPUB, or image input
+  - Anki or .apkg export
+  - graphical interface
+
+conversation_starters:
+  - 把这篇讲 HTTP 缓存的文章整理成知识卡片。
+  - 读一下 notes/koa-middleware.md，做成 5 张学习卡片。
+  - 这段笔记太散了，帮我提炼成几张能复习的卡片。
